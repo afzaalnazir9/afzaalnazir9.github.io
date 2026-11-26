@@ -90,11 +90,19 @@ h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent) 60%,var(--acc
 .email{display:inline-block;font-size:clamp(18px,3vw,26px);color:var(--accent);text-decoration:none;margin-bottom:28px;border-bottom:1px dashed rgba(126,224,181,.4)}
 .email:hover{border-bottom-style:solid}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero>div:first-child>*{opacity:1;transform:none}}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:1px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.35}
+.steps li{position:relative;padding-top:0}
+.sn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);color:var(--accent);font-size:13px;margin-bottom:18px;position:relative;box-shadow:0 0 18px rgba(126,224,181,.18)}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{color:var(--muted);font-size:15px}
+#process .cta{margin-top:40px}
+.btn.ghost{border-color:transparent;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps::before{top:22px;bottom:22px;left:22px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,var(--accent),var(--accent2))}.steps li{padding-left:64px}.sn{position:absolute;left:0;top:-4px}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<nav><div class="wrap"><a class="logo mono" href="#">afzaal<span>.</span>dev</a><ul class="mono"><li><a href="#about">about</a></li><li><a href="#services">services</a></li><li><a href="#why">why me</a></li><li><a href="#stack">stack</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="logo mono" href="#">afzaal<span>.</span>dev</a><ul class="mono"><li><a href="#about">about</a></li><li><a href="#services">services</a></li><li><a href="#why">why me</a></li><li><a href="#process">process</a></li><li><a href="#stack">stack</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
 
 <header class="wrap hero">
 <div>
@@ -102,7 +110,7 @@ h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent) 60%,var(--acc
 <div class="tag mono">// FULL STACK DEVELOPER · SHOPIFY EXPERT</div>
 <h1><span class="grad">Afzaal Nazir</span></h1>
 <p class="lede">I build <b>SaaS platforms</b>, <b>Shopify stores and apps</b>, and <b>AI features</b> that help businesses scale. Fast, secure, modern systems — from custom dashboards to e-commerce automation — with full ownership from architecture to deployment.</p>
-<div class="cta"><a class="btn primary" href="mailto:afzaalnazir9@gmail.com">Start a project</a><a class="btn" href="#services">View services</a></div>
+<div class="cta"><a class="btn primary" href="mailto:afzaalnazir9@gmail.com">Start a project</a><a class="btn" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Book a call</a><a class="btn ghost" href="#services">View services</a></div>
 </div>
 <div class="avatar-wrap reveal"><img class="avatar" src="https://avatars.githubusercontent.com/u/61983800?v=4" alt="Afzaal Nazir"></div>
 </header>
@@ -139,8 +147,19 @@ h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent) 60%,var(--acc
 <blockquote class="reveal">“Excellent attention to detail, finished work ahead of time. Highly recommended.”<cite class="mono">— Upwork client · Shopify feature project</cite></blockquote>
 </div></section>
 
+<section id="process"><div class="wrap">
+<div class="head reveal"><span class="n mono">04</span><h2>How I work</h2></div>
+<ol class="steps">
+<li class="reveal"><span class="sn mono">01</span><h3>Brief</h3><p>You share your goal, current stack and deadline — by email or a quick call.</p></li>
+<li class="reveal"><span class="sn mono">02</span><h3>Scoped plan</h3><p>I reply with a clear plan, timeline and estimate, so you know exactly what you're getting.</p></li>
+<li class="reveal"><span class="sn mono">03</span><h3>Build</h3><p>Development in small milestones, with weekly updates and preview links you can try.</p></li>
+<li class="reveal"><span class="sn mono">04</span><h3>Launch &amp; support</h3><p>Deployment, handover and post-launch support to keep everything running smoothly.</p></li>
+</ol>
+<div class="cta reveal"><a class="btn primary" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Book a 30-min call</a><a class="btn" href="mailto:afzaalnazir9@gmail.com">Or send a brief</a></div>
+</div></section>
+
 <section id="stack"><div class="wrap">
-<div class="head reveal"><span class="n mono">04</span><h2>Tech stack</h2></div>
+<div class="head reveal"><span class="n mono">05</span><h2>Tech stack</h2></div>
 <div class="stackgrid reveal">
 <div><h4 class="mono">Frontend</h4><div class="stack mono"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div></div>
 <div><h4 class="mono">Backend</h4><div class="stack mono"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span><span class="chip">GraphQL</span><span class="chip">Prisma</span><span class="chip">FastAPI</span></div></div>
@@ -152,16 +171,16 @@ h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent) 60%,var(--acc
 </div></section>
 
 <section id="industries"><div class="wrap">
-<div class="head reveal"><span class="n mono">05</span><h2>Industries served</h2></div>
+<div class="head reveal"><span class="n mono">06</span><h2>Industries served</h2></div>
 <div class="stack reveal"><span class="chip big">SaaS &amp; startups</span><span class="chip big">E-commerce &amp; retail</span><span class="chip big">AI &amp; automation tools</span><span class="chip big">Lead generation &amp; CRM</span><span class="chip big">Marketing automation</span><span class="chip big">Renewable energy</span><span class="chip big">Roofing</span><span class="chip big">Real estate</span></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
-<div class="tag mono">// 06 — CONTACT</div>
+<div class="tag mono">// 07 — CONTACT</div>
 <h2 class="reveal">Have a project in mind?</h2>
 <p>Send a short brief — your goal, current stack and deadline — and I'll reply with a scoped plan and timeline.</p>
 <a class="email mono" href="mailto:afzaalnazir9@gmail.com">afzaalnazir9@gmail.com</a>
-<div class="cta" style="justify-content:center"><a class="btn" href="mailto:afzaalnazir9@gmail.com">Email me</a><a class="btn primary" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/afzaal-nazir/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+<div class="cta" style="justify-content:center"><a class="btn" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Book a 30-min call</a><a class="btn" href="mailto:afzaalnazir9@gmail.com">Email me</a><a class="btn primary" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/afzaal-nazir/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
 </div></section>
 
 <footer><div class="wrap mono"><span>© <script>document.write(new Date().getFullYear())</script> Afzaal Nazir</span><a href="mailto:afzaalnazir9@gmail.com">afzaalnazir9@gmail.com</a></div></footer>
