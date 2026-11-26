@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afzaal Nazir · Lead Full Stack Developer</title>
+<meta name="description" content="Afzaal Nazir — Full Stack Developer & Shopify Expert — SaaS platforms, Shopify themes and apps, AI integrations, HubSpot automation.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/61983800?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f12;--panel:#14171c;--line:#242932;--ink:#e8eaed;--muted:#8b93a1;--accent:#7ee0b5;--accent2:#f2c66d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,15,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav .logo{font-weight:700;text-decoration:none}
+nav .logo span{color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.hero{padding:110px 0 90px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.tag{color:var(--accent);font-size:13px;letter-spacing:.08em}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 22px}
+.lede{font-size:19px;color:var(--muted);max-width:600px}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--accent);color:#0d0f12;border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.avatar{width:220px;height:220px;border-radius:24px;object-fit:cover;border:1px solid var(--line);filter:grayscale(.15)}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}
+.head .n{color:var(--accent);font-size:14px}
+h2{font-size:32px;letter-spacing:-.02em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.2s}
+.card:hover{border-color:#3a4250}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.stats{display:flex;gap:48px;margin-top:40px;flex-wrap:wrap}
+.stats div b{display:block;font-size:40px;color:var(--accent2);letter-spacing:-.02em}
+.stats div span{color:var(--muted);font-size:14px}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{display:flex;flex-direction:column;text-decoration:none}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.proj .arrow{color:var(--muted);transition:.2s}
+.proj:hover .arrow{color:var(--accent);transform:translate(3px,-3px)}
+.proj .tech{margin-top:auto;padding-top:16px;font-size:12px;color:var(--accent)}
+.notes a{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+.notes a:hover{color:var(--accent)}
+.notes small{color:var(--muted);font-size:13px}
+.contact{text-align:center;padding:110px 0}
+.contact h2{font-size:clamp(32px,5vw,52px);margin:12px 0 18px}
+.contact p{color:var(--muted);margin-bottom:30px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:70px}.avatar{width:120px;height:120px;order:-1}.grid3,.projects{grid-template-columns:1fr}nav ul{gap:16px}nav ul li:nth-child(n+3){display:none}}
+.ico{color:var(--accent);font-size:12px;margin-bottom:14px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why h3{font-size:17px;margin-bottom:6px}.why p{color:var(--muted);font-size:15px}
+blockquote{margin-top:48px;padding:32px;border-left:3px solid var(--accent2);background:var(--panel);border-radius:0 14px 14px 0;font-size:22px;line-height:1.4}
+blockquote cite{display:block;margin-top:14px;font-size:13px;color:var(--muted);font-style:normal}
+.stackgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stackgrid h4{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.chip.big{font-size:15px;padding:10px 16px;color:var(--ink)}
+@media(max-width:760px){.why,.stackgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo mono" href="#">afzaal<span>.</span>dev</a><ul class="mono"><li><a href="#about">about</a></li><li><a href="#services">services</a></li><li><a href="#why">why me</a></li><li><a href="#stack">stack</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
+
+<header class="wrap hero">
+<div>
+<div class="tag mono">// FULL STACK DEVELOPER · SHOPIFY EXPERT</div>
+<h1>Afzaal Nazir</h1>
+<p class="lede">I build <b>SaaS platforms</b>, <b>Shopify stores and apps</b>, and <b>AI features</b> that help businesses scale. Fast, secure, modern systems — from custom dashboards to e-commerce automation — with full ownership from architecture to deployment.</p>
+<div class="cta"><a class="btn primary" href="#contact">Start a project</a><a class="btn" href="#services">View services</a></div>
+</div>
+<img class="avatar" src="https://avatars.githubusercontent.com/u/61983800?v=4" alt="Afzaal Nazir">
+</header>
+
+<section id="about"><div class="wrap">
+<div class="head"><span class="n mono">01</span><h2>About</h2></div>
+<p class="lede" style="max-width:760px">Lead Full Stack Developer based in Lahore, Pakistan, working with clients worldwide. I've spent 7+ years shipping web apps, private Shopify apps and CRM integrations — starting as an intern and growing into leading engineering teams. I still write code most of the week.</p>
+<div class="stats"><div><b>7+</b><span>years of experience</span></div><div><b>5.0★</b><span>Upwork rating</span></div><div><b>Remote</b><span>available in your time zone</span></div></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+<div class="head"><span class="n mono">02</span><h2>Services</h2></div>
+<div class="grid3">
+<div class="card"><div class="ico mono">01</div><h3>Custom Shopify themes</h3><p>Pixel-perfect, responsive storefronts optimized for conversions, plus theme customization with Liquid, JavaScript and the Shopify APIs.</p></div>
+<div class="card"><div class="ico mono">02</div><h3>Shopify apps &amp; Shopify Plus</h3><p>Private Shopify apps with advanced API and webhook integrations, Shopify Plus integrations, and headless storefronts with Hydrogen.</p></div>
+<div class="card"><div class="ico mono">03</div><h3>SaaS platforms &amp; MVPs</h3><p>Production-ready SaaS products and MVPs built with TypeScript, React/Next.js, Node/NestJS and GraphQL — architected to scale.</p></div>
+<div class="card"><div class="ico mono">04</div><h3>AI integrations</h3><p>Chat assistants, RAG document search and AI-powered backends using OpenAI, Claude and Gemini, added to your existing product.</p></div>
+<div class="card"><div class="ico mono">05</div><h3>Serverless &amp; cloud backends</h3><p>Scalable APIs on AWS Lambda, EC2, S3 and CloudFront or Google Cloud, deployed via Vercel, Netlify or DigitalOcean.</p></div>
+<div class="card"><div class="ico mono">06</div><h3>HubSpot &amp; CRM automation</h3><p>HubSpot private apps, UI extensions, serverless functions and workflow automation that keep sales and marketing in sync.</p></div>
+<div class="card"><div class="ico mono">07</div><h3>Payments &amp; Stripe</h3><p>Stripe checkout, subscriptions and payment-gateway integrations, wired cleanly into your app and webhooks.</p></div>
+<div class="card"><div class="ico mono">08</div><h3>Dashboards &amp; analytics</h3><p>High-performance admin panels and dashboards with analytics and data visualization.</p></div>
+<div class="card"><div class="ico mono">09</div><h3>Performance &amp; bug fixing</h3><p>Audits, speed optimization and fixes for existing codebases — so your app stays fast and maintainable.</p></div>
+</div>
+</div></section>
+
+<section id="why"><div class="wrap">
+<div class="head"><span class="n mono">03</span><h2>Why work with me</h2></div>
+<div class="why">
+<div><h3>Full ownership</h3><p>Architecture, code, deployment and optimization — handled end to end.</p></div>
+<div><h3>Performance-oriented</h3><p>Focused on speed, scalability and maintainable code.</p></div>
+<div><h3>Clear communication</h3><p>Proactive, responsive, and available in your time zone.</p></div>
+<div><h3>Reliable delivery</h3><p>Deadlines met and quality assured, every time.</p></div>
+</div>
+<blockquote>“Excellent attention to detail, finished work ahead of time. Highly recommended.”<cite class="mono">— Upwork client · Shopify feature project</cite></blockquote>
+</div></section>
+
+<section id="stack"><div class="wrap">
+<div class="head"><span class="n mono">04</span><h2>Tech stack</h2></div>
+<div class="stackgrid">
+<div><h4 class="mono">Frontend</h4><div class="stack mono"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div></div>
+<div><h4 class="mono">Backend</h4><div class="stack mono"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span><span class="chip">GraphQL</span><span class="chip">Prisma</span><span class="chip">FastAPI</span></div></div>
+<div><h4 class="mono">E-commerce</h4><div class="stack mono"><span class="chip">Shopify</span><span class="chip">Shopify Plus</span><span class="chip">Liquid</span><span class="chip">Hydrogen</span><span class="chip">Stripe</span></div></div>
+<div><h4 class="mono">Cloud &amp; DevOps</h4><div class="stack mono"><span class="chip">AWS</span><span class="chip">Vercel</span><span class="chip">Netlify</span><span class="chip">DigitalOcean</span><span class="chip">Docker</span></div></div>
+<div><h4 class="mono">Data</h4><div class="stack mono"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Firebase</span><span class="chip">Supabase</span></div></div>
+<div><h4 class="mono">AI &amp; CRM</h4><div class="stack mono"><span class="chip">OpenAI</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">HubSpot</span></div></div>
+</div>
+</div></section>
+
+<section id="industries"><div class="wrap">
+<div class="head"><span class="n mono">05</span><h2>Industries served</h2></div>
+<div class="stack"><span class="chip big">SaaS &amp; startups</span><span class="chip big">E-commerce &amp; retail</span><span class="chip big">AI &amp; automation tools</span><span class="chip big">Lead generation &amp; CRM</span><span class="chip big">Marketing automation</span><span class="chip big">Renewable energy</span><span class="chip big">Roofing</span><span class="chip big">Real estate</span></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<div class="tag mono">// 06 — CONTACT</div>
+<h2>Have a project in mind?</h2>
+<p>Send a short brief — your goal, current stack and deadline — and I'll reply with a scoped plan and timeline.</p>
+<div class="cta" style="justify-content:center"><a class="btn primary" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/afzaal-nazir/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+</div></section>
+
+<footer><div class="wrap mono"><span>© <script>document.write(new Date().getFullYear())</script> Afzaal Nazir</span><span>Lahore, Pakistan · Remote worldwide</span></div></footer>
+</body>
+</html>
