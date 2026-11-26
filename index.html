@@ -32,7 +32,7 @@ h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.03em;margin:
 .btn{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);transition:.2s}
 .btn.primary{background:var(--accent);color:#0d0f12;border-color:var(--accent)}
 .btn:hover{transform:translateY(-2px)}
-.avatar{width:220px;height:220px;border-radius:24px;object-fit:cover;border:1px solid var(--line);filter:grayscale(.15)}
+.avatar-wrap{position:relative;width:300px;height:300px}.avatar-wrap::before{content:"";position:absolute;inset:-3px;border-radius:30px;background:conic-gradient(from var(--a,0deg),var(--accent),transparent 30%,var(--accent2),transparent 70%,var(--accent));animation:spin 6s linear infinite;opacity:.8}.avatar{position:relative;width:100%;height:100%;border-radius:28px;object-fit:cover;border:4px solid var(--bg);display:block}@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spin{to{--a:360deg}}
 section{padding:80px 0;border-top:1px solid var(--line)}
 .head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}
 .head .n{color:var(--accent);font-size:14px}
@@ -61,7 +61,7 @@ h2{font-size:32px;letter-spacing:-.02em}
 .contact p{color:var(--muted);margin-bottom:30px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:70px;gap:28px}.avatar{width:120px;height:120px;order:-1}.grid3,.projects{grid-template-columns:1fr}nav ul{gap:16px}nav ul li:nth-child(n+3){display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:70px;gap:28px}.avatar-wrap{width:180px;height:180px;order:-1}.grid3,.projects{grid-template-columns:1fr}nav ul{gap:16px}nav ul li:nth-child(n+3){display:none}}
 .ico{color:var(--accent);font-size:12px;margin-bottom:14px}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .why h3{font-size:17px;margin-bottom:6px}.why p{color:var(--muted);font-size:15px}
@@ -71,56 +71,77 @@ blockquote cite{display:block;margin-top:14px;font-size:13px;color:var(--muted);
 .stackgrid h4{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
 .chip.big{font-size:15px;padding:10px 16px;color:var(--ink)}
 @media(max-width:760px){.why,.stackgrid{grid-template-columns:1fr 1fr}}
+#bg{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;display:block}
+body{background:transparent}html{background:var(--bg)}
+section{background:linear-gradient(180deg,rgba(13,15,18,.55),rgba(13,15,18,.8))}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);background:rgba(20,23,28,.7);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(126,224,181,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(126,224,181,0)}100%{box-shadow:0 0 0 0 rgba(126,224,181,0)}}
+.hero>div:first-child>*{opacity:0;transform:translateY(16px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero>div:first-child>*:nth-child(2){animation-delay:.1s}.hero>div:first-child>*:nth-child(3){animation-delay:.2s}.hero>div:first-child>*:nth-child(4){animation-delay:.3s}.hero>div:first-child>*:nth-child(5){animation-delay:.4s}
+@keyframes up{to{opacity:1;transform:none}}
+h1 .grad{background:linear-gradient(90deg,var(--ink),var(--accent) 60%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card{position:relative;overflow:hidden;backdrop-filter:blur(6px);background:rgba(20,23,28,.75)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(126,224,181,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}.card:hover{transform:translateY(-4px);border-color:rgba(126,224,181,.4)}
+.email{display:inline-block;font-size:clamp(18px,3vw,26px);color:var(--accent);text-decoration:none;margin-bottom:28px;border-bottom:1px dashed rgba(126,224,181,.4)}
+.email:hover{border-bottom-style:solid}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero>div:first-child>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <nav><div class="wrap"><a class="logo mono" href="#">afzaal<span>.</span>dev</a><ul class="mono"><li><a href="#about">about</a></li><li><a href="#services">services</a></li><li><a href="#why">why me</a></li><li><a href="#stack">stack</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
 
 <header class="wrap hero">
 <div>
+<div class="avail mono"><span class="dot"></span>Available for new projects · works in your time zone</div>
 <div class="tag mono">// FULL STACK DEVELOPER · SHOPIFY EXPERT</div>
-<h1>Afzaal Nazir</h1>
+<h1><span class="grad">Afzaal Nazir</span></h1>
 <p class="lede">I build <b>SaaS platforms</b>, <b>Shopify stores and apps</b>, and <b>AI features</b> that help businesses scale. Fast, secure, modern systems — from custom dashboards to e-commerce automation — with full ownership from architecture to deployment.</p>
-<div class="cta"><a class="btn primary" href="#contact">Start a project</a><a class="btn" href="#services">View services</a></div>
+<div class="cta"><a class="btn primary" href="mailto:afzaalnazir9@gmail.com">Start a project</a><a class="btn" href="#services">View services</a></div>
 </div>
-<img class="avatar" src="https://avatars.githubusercontent.com/u/61983800?v=4" alt="Afzaal Nazir">
+<div class="avatar-wrap reveal"><img class="avatar" src="https://avatars.githubusercontent.com/u/61983800?v=4" alt="Afzaal Nazir"></div>
 </header>
 
 <section id="about"><div class="wrap">
-<div class="head"><span class="n mono">01</span><h2>About</h2></div>
-<p class="lede" style="max-width:760px">Lead Full Stack Developer based in Lahore, Pakistan, working with clients worldwide. I've spent 7+ years shipping web apps, private Shopify apps and CRM integrations — starting as an intern and growing into leading engineering teams. I still write code most of the week.</p>
-<div class="stats"><div><b>7+</b><span>years of experience</span></div><div><b>5.0★</b><span>Upwork rating</span></div><div><b>Remote</b><span>available in your time zone</span></div></div>
+<div class="head reveal"><span class="n mono">01</span><h2>About</h2></div>
+<p class="lede reveal" style="max-width:760px">Lead Full Stack Developer based in Lahore, Pakistan, working with clients worldwide. I've spent 7+ years shipping web apps, private Shopify apps and CRM integrations — starting as an intern and growing into leading engineering teams. I still write code most of the week.</p>
+<div class="stats reveal"><div><b>7+</b><span>years of experience</span></div><div><b>5.0★</b><span>Upwork rating</span></div><div><b>Certified</b><span>Shopify expert</span></div></div>
 </div></section>
 
 <section id="services"><div class="wrap">
-<div class="head"><span class="n mono">02</span><h2>Services</h2></div>
+<div class="head reveal"><span class="n mono">02</span><h2>Services</h2></div>
 <div class="grid3">
-<div class="card"><div class="ico mono">01</div><h3>Custom Shopify themes</h3><p>Pixel-perfect, responsive storefronts optimized for conversions, plus theme customization with Liquid, JavaScript and the Shopify APIs.</p></div>
-<div class="card"><div class="ico mono">02</div><h3>Shopify apps &amp; Shopify Plus</h3><p>Private Shopify apps with advanced API and webhook integrations, Shopify Plus integrations, and headless storefronts with Hydrogen.</p></div>
-<div class="card"><div class="ico mono">03</div><h3>SaaS platforms &amp; MVPs</h3><p>Production-ready SaaS products and MVPs built with TypeScript, React/Next.js, Node/NestJS and GraphQL — architected to scale.</p></div>
-<div class="card"><div class="ico mono">04</div><h3>AI integrations</h3><p>Chat assistants, RAG document search and AI-powered backends using OpenAI, Claude and Gemini, added to your existing product.</p></div>
-<div class="card"><div class="ico mono">05</div><h3>Serverless &amp; cloud backends</h3><p>Scalable APIs on AWS Lambda, EC2, S3 and CloudFront or Google Cloud, deployed via Vercel, Netlify or DigitalOcean.</p></div>
-<div class="card"><div class="ico mono">06</div><h3>HubSpot &amp; CRM automation</h3><p>HubSpot private apps, UI extensions, serverless functions and workflow automation that keep sales and marketing in sync.</p></div>
-<div class="card"><div class="ico mono">07</div><h3>Payments &amp; Stripe</h3><p>Stripe checkout, subscriptions and payment-gateway integrations, wired cleanly into your app and webhooks.</p></div>
-<div class="card"><div class="ico mono">08</div><h3>Dashboards &amp; analytics</h3><p>High-performance admin panels and dashboards with analytics and data visualization.</p></div>
-<div class="card"><div class="ico mono">09</div><h3>Performance &amp; bug fixing</h3><p>Audits, speed optimization and fixes for existing codebases — so your app stays fast and maintainable.</p></div>
+<div class="card reveal"><div class="ico mono">01</div><h3>Custom Shopify themes</h3><p>Pixel-perfect, responsive storefronts optimized for conversions, plus theme customization with Liquid, JavaScript and the Shopify APIs.</p></div>
+<div class="card reveal"><div class="ico mono">02</div><h3>Shopify apps &amp; Shopify Plus</h3><p>Private Shopify apps with advanced API and webhook integrations, Shopify Plus integrations, and headless storefronts with Hydrogen.</p></div>
+<div class="card reveal"><div class="ico mono">03</div><h3>SaaS platforms &amp; MVPs</h3><p>Production-ready SaaS products and MVPs built with TypeScript, React/Next.js, Node/NestJS and GraphQL — architected to scale.</p></div>
+<div class="card reveal"><div class="ico mono">04</div><h3>AI integrations</h3><p>Chat assistants, RAG document search and AI-powered backends using OpenAI, Claude and Gemini, added to your existing product.</p></div>
+<div class="card reveal"><div class="ico mono">05</div><h3>Serverless &amp; cloud backends</h3><p>Scalable APIs on AWS Lambda, EC2, S3 and CloudFront or Google Cloud, deployed via Vercel, Netlify or DigitalOcean.</p></div>
+<div class="card reveal"><div class="ico mono">06</div><h3>HubSpot &amp; CRM automation</h3><p>HubSpot private apps, UI extensions, serverless functions and workflow automation that keep sales and marketing in sync.</p></div>
+<div class="card reveal"><div class="ico mono">07</div><h3>Payments &amp; Stripe</h3><p>Stripe checkout, subscriptions and payment-gateway integrations, wired cleanly into your app and webhooks.</p></div>
+<div class="card reveal"><div class="ico mono">08</div><h3>Dashboards &amp; analytics</h3><p>High-performance admin panels and dashboards with analytics and data visualization.</p></div>
+<div class="card reveal"><div class="ico mono">09</div><h3>Performance &amp; bug fixing</h3><p>Audits, speed optimization and fixes for existing codebases — so your app stays fast and maintainable.</p></div>
 </div>
 </div></section>
 
 <section id="why"><div class="wrap">
-<div class="head"><span class="n mono">03</span><h2>Why work with me</h2></div>
-<div class="why">
+<div class="head reveal"><span class="n mono">03</span><h2>Why work with me</h2></div>
+<div class="why reveal">
 <div><h3>Full ownership</h3><p>Architecture, code, deployment and optimization — handled end to end.</p></div>
 <div><h3>Performance-oriented</h3><p>Focused on speed, scalability and maintainable code.</p></div>
 <div><h3>Clear communication</h3><p>Proactive, responsive, and available in your time zone.</p></div>
 <div><h3>Reliable delivery</h3><p>Deadlines met and quality assured, every time.</p></div>
 </div>
-<blockquote>“Excellent attention to detail, finished work ahead of time. Highly recommended.”<cite class="mono">— Upwork client · Shopify feature project</cite></blockquote>
+<blockquote class="reveal">“Excellent attention to detail, finished work ahead of time. Highly recommended.”<cite class="mono">— Upwork client · Shopify feature project</cite></blockquote>
 </div></section>
 
 <section id="stack"><div class="wrap">
-<div class="head"><span class="n mono">04</span><h2>Tech stack</h2></div>
-<div class="stackgrid">
+<div class="head reveal"><span class="n mono">04</span><h2>Tech stack</h2></div>
+<div class="stackgrid reveal">
 <div><h4 class="mono">Frontend</h4><div class="stack mono"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span></div></div>
 <div><h4 class="mono">Backend</h4><div class="stack mono"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span><span class="chip">GraphQL</span><span class="chip">Prisma</span><span class="chip">FastAPI</span></div></div>
 <div><h4 class="mono">E-commerce</h4><div class="stack mono"><span class="chip">Shopify</span><span class="chip">Shopify Plus</span><span class="chip">Liquid</span><span class="chip">Hydrogen</span><span class="chip">Stripe</span></div></div>
@@ -131,17 +152,67 @@ blockquote cite{display:block;margin-top:14px;font-size:13px;color:var(--muted);
 </div></section>
 
 <section id="industries"><div class="wrap">
-<div class="head"><span class="n mono">05</span><h2>Industries served</h2></div>
-<div class="stack"><span class="chip big">SaaS &amp; startups</span><span class="chip big">E-commerce &amp; retail</span><span class="chip big">AI &amp; automation tools</span><span class="chip big">Lead generation &amp; CRM</span><span class="chip big">Marketing automation</span><span class="chip big">Renewable energy</span><span class="chip big">Roofing</span><span class="chip big">Real estate</span></div>
+<div class="head reveal"><span class="n mono">05</span><h2>Industries served</h2></div>
+<div class="stack reveal"><span class="chip big">SaaS &amp; startups</span><span class="chip big">E-commerce &amp; retail</span><span class="chip big">AI &amp; automation tools</span><span class="chip big">Lead generation &amp; CRM</span><span class="chip big">Marketing automation</span><span class="chip big">Renewable energy</span><span class="chip big">Roofing</span><span class="chip big">Real estate</span></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
 <div class="tag mono">// 06 — CONTACT</div>
-<h2>Have a project in mind?</h2>
+<h2 class="reveal">Have a project in mind?</h2>
 <p>Send a short brief — your goal, current stack and deadline — and I'll reply with a scoped plan and timeline.</p>
-<div class="cta" style="justify-content:center"><a class="btn primary" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/afzaal-nazir/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+<a class="email mono" href="mailto:afzaalnazir9@gmail.com">afzaalnazir9@gmail.com</a>
+<div class="cta" style="justify-content:center"><a class="btn" href="mailto:afzaalnazir9@gmail.com">Email me</a><a class="btn primary" href="https://www.upwork.com/freelancers/~018bad8c16fa7f65c6" target="_blank" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/afzaal-nazir/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
 </div></section>
 
-<footer><div class="wrap mono"><span>© <script>document.write(new Date().getFullYear())</script> Afzaal Nazir</span><span>Lahore, Pakistan · Remote worldwide</span></div></footer>
+<footer><div class="wrap mono"><span>© <script>document.write(new Date().getFullYear())</script> Afzaal Nazir</span><a href="mailto:afzaalnazir9@gmail.com">afzaalnazir9@gmail.com</a></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+</script>
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('bg');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0d0f12,.045);
+const cam=new THREE.PerspectiveCamera(60,1,.1,100);cam.position.set(0,4,14);
+// wave grid of points
+const W=90,D=60,gap=.42,pos=new Float32Array(W*D*3);
+for(let i=0;i<W;i++)for(let j=0;j<D;j++){const k=(i*D+j)*3;pos[k]=(i-W/2)*gap;pos[k+1]=0;pos[k+2]=(j-D/2)*gap}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(g,new THREE.PointsMaterial({color:0x7ee0b5,size:.06,transparent:true,opacity:.75}));
+pts.position.y=-3;scene.add(pts);
+// floating network nodes
+const N=70,np=new Float32Array(N*3),vel=[];
+for(let i=0;i<N;i++){np[i*3]=(Math.random()-.5)*26;np[i*3+1]=Math.random()*9-1;np[i*3+2]=(Math.random()-.5)*12-2;vel.push(new THREE.Vector3((Math.random()-.5)*.01,(Math.random()-.5)*.01,(Math.random()-.5)*.01))}
+const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.BufferAttribute(np,3));
+scene.add(new THREE.Points(ng,new THREE.PointsMaterial({color:0xf2c66d,size:.12,transparent:true,opacity:.9})));
+const lg=new THREE.BufferGeometry(),lp=new Float32Array(N*N*3);lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x7ee0b5,transparent:true,opacity:.14}));scene.add(lines);
+// wireframe icosahedron
+const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),new THREE.MeshBasicMaterial({color:0x7ee0b5,wireframe:true,transparent:true,opacity:.18}));
+ico.position.set(7,3.5,-3);scene.add(ico);
+const mouse={x:0,y:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ico.position.x=innerWidth<760?0:7}
+addEventListener('resize',size);size();
+const clock=new THREE.Clock();
+function frame(){
+ const t=clock.getElapsedTime(),a=g.attributes.position.array;
+ for(let i=0;i<W;i++)for(let j=0;j<D;j++){const k=(i*D+j)*3,x=a[k],z=a[k+2];a[k+1]=Math.sin(x*.35+t*.8)*.45+Math.cos(z*.4+t*.6)*.45}
+ g.attributes.position.needsUpdate=true;
+ let c=0;for(let i=0;i<N;i++){np[i*3]+=vel[i].x;np[i*3+1]+=vel[i].y;np[i*3+2]+=vel[i].z;
+  if(Math.abs(np[i*3])>13)vel[i].x*=-1;if(np[i*3+1]>8||np[i*3+1]<-1)vel[i].y*=-1;if(Math.abs(np[i*3+2]+2)>6)vel[i].z*=-1}
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=np[i*3]-np[j*3],dy=np[i*3+1]-np[j*3+1],dz=np[i*3+2]-np[j*3+2];
+  if(dx*dx+dy*dy+dz*dz<9){lp.set([np[i*3],np[i*3+1],np[i*3+2],np[j*3],np[j*3+1],np[j*3+2]],c);c+=6}}
+ lg.setDrawRange(0,c/3);lg.attributes.position.needsUpdate=true;ng.attributes.position.needsUpdate=true;
+ ico.rotation.x=t*.15;ico.rotation.y=t*.2;
+ const sy=scrollY/innerHeight;
+ cam.position.x+=(mouse.x*3-cam.position.x)*.04;cam.position.y+=((4-mouse.y*2-sy*1.5)-cam.position.y)*.04;cam.lookAt(0,1-sy,0);
+ renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame);
+}
+frame();
+</script>
 </body>
 </html>
